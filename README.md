@@ -44,7 +44,7 @@ together with the 15 trained LXR checkpoints (unzip them into `checkpoints/`).
 
 | Experiment | Summary file | How to rerun (from the repository root, on Snellius) |
 |---|---|---|
-| Recommender accuracy (paper Table 1) | `ours/results/table1_ours.json` | `sbatch ours/jobs/eval_backbones.sh` |
+| Recommender accuracy (paper Table 1) | `ours/results/table1_ours.json` | `sbatch ours/jobs/eval_backbones.sh` (writes `results/backbone_eval.json`) |
 | Original code, ML-1M / Beauty / Sports / Steam, 3 models x 3 methods x 2 tasks x 3 seeds | `ours/results/runs_so_far.csv` | `bash ours/jobs/make_list.sh <dataset>`, then `sbatch --array=1-54%8 ours/jobs/run_array.sh ours/jobs/list_<dataset>.txt` |
 | ML-100K, original code (`e1`) and with the fix (`e2`), plus the one-seed fix test (`fixtest`) and the same-users runs (`matched_orig`, `matched_fix`) | `ours/results/ml100k_runs.csv` (column `folder`) | `sbatch --export=ALL,SEED=<seed> ours/jobs/e1_ml100k.sh` and `e2_ml100k.sh` for seeds 42-44; `fixtest.sh`; `greedy_matched.sh`; then `python ours/analysis/collect_runs.py results/e1 results/e2 results/fixtest results/matched_orig results/matched_fix --csv ours/results/ml100k_runs.csv` |
 | How often the original TRACE hides a competitor (ML-100K) | `ours/results/ml100k_posthoc_referee.txt` | `sbatch --export=ALL,FOLDER=results/matched_orig ours/jobs/posthoc_referee.sh` |
