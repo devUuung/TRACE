@@ -1,5 +1,5 @@
 """Count the loophole in ORIGINAL-code TRACE results (fix off), for any dataset.
-Usage: python ours/count_loophole.py <results folder>
+Usage: python ours/analysis/count_loophole.py <results folder>
 push-out: solutions that insert the top-1 item; bring-in: solutions that only hide a competitor (referee flag)."""
 import json, glob, os, re, sys
 folder = sys.argv[1] if len(sys.argv) > 1 else "results"
