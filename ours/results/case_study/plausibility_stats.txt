@@ -1,0 +1,27 @@
+1) Method minus random movie (users resampled)
+  TRACE  taste_fit +0.043  95% CI [+0.031, +0.055]  p~0.0005
+  TRACE  cooc_lift +0.230  95% CI [+0.174, +0.286]  p~0.0005
+  TRACE  pop_gap   -13.157  95% CI [-14.700, -11.632]  p~0.0005
+  TRACE  time_ok   +0.011  95% CI [+0.004, +0.018]  p~0.0040
+  Greedy taste_fit -0.012  95% CI [-0.025, +0.001]  p~0.0700
+  Greedy cooc_lift +0.065  95% CI [+0.016, +0.115]  p~0.0040
+  Greedy pop_gap   +4.696  95% CI [+3.226, +6.227]  p~0.0005
+  Greedy time_ok   +0.010  95% CI [+0.002, +0.017]  p~0.0230
+
+2) TRACE minus Greedy, same users
+  taste_fit n=627  +0.052  95% CI [+0.034, +0.070]  p~0.0005
+  cooc_lift n=627  +0.144  95% CI [+0.080, +0.208]  p~0.0005
+  pop_gap   n=627  -18.772  95% CI [-20.858, -16.720]  p~0.0005
+  time_ok   n=627  +0.002  95% CI [-0.009, +0.013]  p~0.6830
+
+3) TRACE minus Greedy, near (rank <= 10) vs far targets
+  near taste_fit n=185  +0.095  95% CI [+0.060, +0.129]  p~0.0005
+  near cooc_lift n=185  +0.131  95% CI [+0.009, +0.253]  p~0.0400
+  near pop_gap   n=185  -20.087  95% CI [-24.396, -15.981]  p~0.0005
+  far  taste_fit n=442  +0.034  95% CI [+0.015, +0.054]  p~0.0020
+  far  cooc_lift n=442  +0.149  95% CI [+0.074, +0.223]  p~0.0005
+  far  pop_gap   n=442  -18.221  95% CI [-20.615, -15.913]  p~0.0005
+
+4) Where edits land
+  TRACE  edits per explanation 2.01 | most recent movie 46% | within last 5 54% | not yet released 14 | explanations inserting a movie twice 0.0%
+  Greedy edits per explanation 2.18 | most recent movie 31% | within last 5 37% | not yet released 19 | explanations inserting a movie twice 17.5%

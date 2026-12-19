@@ -1,0 +1,17 @@
+judge,measure,n,rho,p
+llm,popularity,96,0.2983186933784961,0.0035996400359964
+llm,pop_gap,96,-0.26297649966999487,0.0105989401059894
+human_mean,popularity,96,0.112981535949857,0.26987301269873015
+human_mean,pop_gap,96,-0.12378938618060877,0.23057694230576942
+annotator_1,popularity,94,0.11678556729724551,0.2656734326567343
+annotator_1,pop_gap,94,-0.08550043738742763,0.40905909409059094
+annotator_2,popularity,38,0.37989552351943295,0.0182981701829817
+annotator_2,pop_gap,38,-0.3956654138491929,0.013398660133986601
+annotator_3,popularity,96,-0.030874111855048583,0.7678232176782321
+annotator_3,pop_gap,96,0.020328597748823462,0.8459154084591541
+llm vs human_mean,spearman,96,0.28626324839813044,
+llm vs human_mean,"partial spearman, popularity fixed",96,0.2663124629811059,
+TRACE,mean popularity of inserted movies (cards),,66.9,
+TRACE,mean popularity of inserted movies (all matched),1261,64.3,
+Greedy,mean popularity of inserted movies (cards),,43.9,
+Greedy,mean popularity of inserted movies (all matched),1369,43.5,

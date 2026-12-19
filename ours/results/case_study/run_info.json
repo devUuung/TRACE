@@ -1,0 +1,18 @@
+{
+  "model": "sasrec",
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "matched": 627,
+  "relations": {
+    "different": 492,
+    "overlapping": 113,
+    "identical": 22
+  },
+  "near_available": 160,
+  "far_available": 332,
+  "cases": 30,
+  "sample_seed": 0
+}

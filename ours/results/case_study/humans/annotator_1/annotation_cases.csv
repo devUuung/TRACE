@@ -1,0 +1,31 @@
+case_id,relevance_A_B_tie,simplicity_A_B_tie,overall_A_B_tie,notes
+C01,A,A,A,i think this made sense even tho they are out of user's taste both
+C02,tie,tie,B,just because swaps wise it fits user's taste
+C03,tie,tie,tie,
+C04,A,A,A,
+C05,tie,A,A,
+C06,tie,tie,B,
+C07,A,A,A,
+C08,B,B,B,
+C09,B,B,B,
+C10,tie,B,B,
+C11,B,tie,B,
+C12,B,B,B,option B basically puts same movie twice
+C13,tie,B,A,
+C14,A,tie,A,
+C15,tie,B,tie,
+C16,A,tie,A,
+C17,tie,A,tie,
+C18,tie,B,tie,
+C19,A,A,A,
+C20,A,A,A,
+C21,A,A,A,
+C22,B,B,B,
+C23,tie,tie,tie,
+C24,A,tie,A,
+C25,tie,tie,tie,
+C26,tie,tie,tie,
+C27,tie,B,B,option  a gives same movie to 2
+C28,A,A,A,
+C29,tie,A,tie,
+C30,tie,tie,tie,

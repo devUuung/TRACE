@@ -1,0 +1,11 @@
+judge,criterion,TRACE,Greedy,tie
+LLM,relevance,14,3,13
+LLM,simplicity,7,2,21
+LLM,overall,22,1,7
+LLM,plausibility (mean 1-5),3.2,2.42,
+Humans (majority),relevance,11,4,15
+Humans (majority),simplicity,11,3,16
+Humans (majority),overall,12,5,13
+Humans (majority),plausibility (mean 1-5),2.59,2.35,
+LLM,relevance (mean 1-5),3.03,2.3,
+LLM,simplicity (mean 1-5),4.9,4.63,

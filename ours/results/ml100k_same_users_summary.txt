@@ -1,0 +1,13 @@
+version task     model    TRACE vs  both solved  swaps: other-TRACE    verdict swaps  dNLL: other-TRACE     verdict dNLL
+fixed   bring-in sasrec   Greedy            627  +0.172 (p<0.001)      TRACE fewer    +0.280 (p<0.001)      TRACE lower
+fixed   bring-in sasrec   GECE              391  +1.258 (p<0.001)      TRACE fewer    +0.464 (p<0.001)      TRACE lower
+fixed   bring-in bert4rec Greedy            295  -0.420 (p<0.001)      Greedy fewer   +0.079 (p<0.001)      TRACE lower
+fixed   bring-in bert4rec GECE              194  +0.990 (p<0.001)      TRACE fewer    +0.167 (p<0.001)      TRACE lower
+fixed   bring-in gru4rec  Greedy            892  -0.189 (p<0.001)      Greedy fewer   +0.228 (p<0.001)      TRACE lower
+fixed   bring-in gru4rec  GECE              494  +1.229 (p<0.001)      TRACE fewer    +0.324 (p<0.001)      TRACE lower
+fixed   push-out sasrec   Greedy           1411  -0.575 (p<0.001)      Greedy fewer   +0.005 (p=0.480)      no difference
+fixed   push-out sasrec   GECE             1301  +1.434 (p<0.001)      TRACE fewer    -0.099 (p<0.001)      GECE lower
+fixed   push-out bert4rec Greedy           1267  -1.187 (p<0.001)      Greedy fewer   +0.081 (p<0.001)      TRACE lower
+fixed   push-out bert4rec GECE             1151  +0.718 (p<0.001)      TRACE fewer    +0.119 (p<0.001)      TRACE lower
+fixed   push-out gru4rec  Greedy           1452  -0.872 (p<0.001)      Greedy fewer   +0.086 (p<0.001)      TRACE lower
+fixed   push-out gru4rec  GECE             1428  +1.161 (p<0.001)      TRACE fewer    +0.052 (p<0.001)      TRACE lower

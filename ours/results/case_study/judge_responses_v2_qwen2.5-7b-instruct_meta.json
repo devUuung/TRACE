@@ -1,0 +1,9 @@
+{
+  "model": "/home/scur0922/models/qwen2.5-7b-instruct",
+  "decoding": "greedy",
+  "max_new_tokens": 400,
+  "system_prompt": "You are a careful, impartial evaluator. Answer with valid JSON only, exactly in the requested format.",
+  "prompts": 120,
+  "seconds": 169.4,
+  "dry_run": false
+}
