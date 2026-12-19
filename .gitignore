@@ -31,3 +31,4 @@ wandb/
 # job logs and local case-study output
 logs/
 case_study_out/
+ours/logs/

@@ -22,6 +22,9 @@ import numpy as np
 import pandas as pd
 from tqdm import tqdm
 
+import ssl
+import urllib.request
+
 
 DATASET_URLS = {
     'ml-100k': 'https://files.grouplens.org/datasets/movielens/ml-100k.zip',
@@ -54,11 +57,38 @@ SESSION_GAP_SECONDS = 3600
 
 
 def download_file(url: str, dest: str):
-    """Download a file from URL to destination."""
-    import urllib.request
+    """
+    arguments:
+        url: str, the URL to download from
+        dest: str, the destination file path to save the downloaded file
+
+    Download a file from URL to destination using verified SSL. Uses certifi
+    when available to ensure reliable SSL certificate verification across
+    environments such as Google Colab and local machines.
+    """
+
     print(f"Downloading {url} -> {dest}")
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    urllib.request.urlretrieve(url, dest)
+    os.makedirs(os.path.dirname(dest) or '.', exist_ok=True)
+    tmp_dest = dest + '.part'
+
+    try:
+        try:
+            import certifi
+            default_ctx = ssl.create_default_context(cafile=certifi.where())
+        except ImportError:
+            default_ctx = ssl.create_default_context()
+
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, context=default_ctx, timeout=120) as resp, open(tmp_dest, 'wb') as out:
+            shutil.copyfileobj(resp, out)
+
+        os.replace(tmp_dest, dest)
+
+    except Exception:
+        if os.path.exists(tmp_dest):
+            os.remove(tmp_dest)
+        raise
+
     print(f"Downloaded {dest}")
 
 
