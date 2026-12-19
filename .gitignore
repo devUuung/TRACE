@@ -32,3 +32,5 @@ wandb/
 logs/
 case_study_out/
 ours/logs/
+# LXR explainer checkpoints: attached to the GitHub release (see README)
+checkpoints/lxr_*.pt

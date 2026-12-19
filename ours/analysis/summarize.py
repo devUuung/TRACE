@@ -8,9 +8,10 @@ args = [a for a in sys.argv[1:] if not a.startswith('--')]
 res_dir = args[0] if args else 'results'
 csv_out = sys.argv[sys.argv.index('--csv') + 1] if '--csv' in sys.argv else None
 
-PAT = re.compile(r'explain_(sasrec|bert4rec|gru4rec)_(.+)_(beam|ga|greedy|random|gradient|heuristic)_'
+PAT = re.compile(r'explain_(sasrec|bert4rec|gru4rec)_(.+)_(beam|ga|greedy|random|gradient|heuristic|lxr)_'
                  r'(targeted_r\d+_\d+|pushout_top\d+)_seed(\d+)\.json$')
-NAME = {'beam': 'TRACE', 'ga': 'GECE', 'greedy': 'Greedy', 'random': 'Random', 'gradient': 'Gradient', 'heuristic': 'Baseline_heuristic'}
+NAME = {'beam': 'TRACE', 'ga': 'GECE', 'greedy': 'Greedy', 'random': 'Random', 'gradient': 'Gradient',
+        'heuristic': 'Baseline_heuristic', 'lxr': 'LXR'}
 
 rows, groups = [], defaultdict(list)
 for f in sorted(glob.glob(os.path.join(res_dir, 'explain_*.json'))):
@@ -37,7 +38,7 @@ def ms(vals, fmt):
 print(f"{len(rows)} result files in {res_dir}\n")
 hdr = f"{'dataset':8} {'model':9} {'task':16} {'method':7} {'seeds':5} {'validity':>13} {'queries':>15} {'hamming':>11} {'ΔNLL':>13} {'hides':>6}"
 print(hdr); print('-' * len(hdr))
-order = {'TRACE': 0, 'GECE': 1, 'Greedy': 2}
+order = {'TRACE': 0, 'GECE': 1, 'Greedy': 2, 'LXR': 3}
 for k in sorted(groups, key=lambda k: (k[0], k[1], k[2], order.get(k[3], 9))):
     g = groups[k]
     print(f"{k[0]:8} {k[1]:9} {k[2]:16} {k[3]:7} {len(g):5} "

@@ -4,4 +4,5 @@ from explainers.factory import build_explainer
 from explainers.ga_explainer import GAExplainer
 from explainers.gradient_explainer import GradientExplainer
 from explainers.greedy_explainer import GreedyExplainer
+from explainers.lxr_explainer import LXRExplainer
 from explainers.random_explainer import RandomExplainer

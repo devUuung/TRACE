@@ -108,7 +108,7 @@ def build_explainer(cfg, model, num_items: int):
             query_budget=query_budget,
             device=device,
         )
-    if name =='heuristic':
+    if name == 'heuristic':
         cls = getattr(importlib.import_module('explainers.heuristic_explainer'), 'HeuristicExplainer')
         return cls(
             model=model,
@@ -117,5 +117,20 @@ def build_explainer(cfg, model, num_items: int):
             query_budget=query_budget,
             device=device,
         )
-
+    if name == 'lxr':
+        lxr_cfg = getattr(cfg, 'lxr', None)
+        cls = getattr(importlib.import_module('explainers.lxr_explainer'), 'LXRExplainer')
+        return cls(
+            model=model,
+            num_items=num_items,
+            checkpoint_path=_cfg_value(lxr_cfg, 'checkpoint_path', None),
+            checkpoint_dir=str(_cfg_value(lxr_cfg, 'checkpoint_dir', './checkpoints')),
+            dataset_name=str(cfg.data.dataset),
+            hidden_size=int(_cfg_value(lxr_cfg, 'hidden_size', 64)), # The training code of the original repo states three values, 32, 64, 128. Based on trial one is chosen but we could not find the result, so we chose 64.
+            k_candidates=int(_cfg_value(lxr_cfg, 'k_candidates', 12)),
+            eval_batch_size=int(_cfg_value(lxr_cfg, 'eval_batch_size', 256)), # The same here for the batch size as with the hidden size, the original repo states three values, 32, 64, 128, 256. Based on trial one is chosen but we could not find the result, so we chose 256.
+            max_edits=max_edits,
+            query_budget=query_budget,
+            device=device,
+        )
     raise ValueError(f"Unknown explainer: {name}")
