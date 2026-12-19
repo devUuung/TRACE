@@ -1,0 +1,97 @@
+case_id,explanation,replaced,inserted,plausibility_1to5
+C01,A,Metro (1997) [Action],Addams Family Values (1993) [Comedy],2
+C01,A,"Silence of the Lambs, The (1991) [Drama, Thriller]","Free Willy (1993) [Adventure, Children's, Drama]",3
+C01,A,"Junior (1994) [Comedy, Sci-Fi]","Santa Clause, The (1994) [Children's, Comedy]",2
+C01,B,"Silence of the Lambs, The (1991) [Drama, Thriller]","Big Blue, The (Grand bleu, Le) (1988) [Adventure, Romance]",3
+C01,B,"Junior (1994) [Comedy, Sci-Fi]","Horseman on the Roof, The (Hussard sur le toit, Le) (1995) [Drama]",3
+C02,A,"Contact (1997) [Drama, Sci-Fi]","Lawrence of Arabia (1962) [Adventure, War]",2
+C02,A,"Fifth Element, The (1997) [Action, Sci-Fi]",Safe (1995) [Thriller],2
+C02,B,"Private Parts (1997) [Comedy, Drama]",Secrets & Lies (1996) [Drama],4
+C02,B,"Fifth Element, The (1997) [Action, Sci-Fi]",Dead Man Walking (1995) [Drama],4
+C03,A,"One Fine Day (1996) [Drama, Romance]","Twelfth Night (1996) [Comedy, Drama, Romance]",5
+C03,B,"Volcano (1997) [Drama, Thriller]","Pompatus of Love, The (1996) [Comedy, Drama]",5
+C04,A,Searching for Bobby Fischer (1993) [Drama],Last Dance (1996) [Drama],5
+C04,B,Searching for Bobby Fischer (1993) [Drama],"Psycho (1960) [Horror, Romance, Thriller]",3
+C05,A,"Face/Off (1997) [Action, Sci-Fi, Thriller]","Lone Star (1996) [Drama, Mystery]",3
+C05,B,Ridicule (1996) [Drama],"Sting, The (1973) [Comedy, Crime]",3
+C05,B,"Close Shave, A (1995) [Animation, Comedy, Thriller]","Spice World (1997) [Comedy, Musical]",3
+C05,B,"Face/Off (1997) [Action, Sci-Fi, Thriller]",Shanghai Triad (Yao a yao yao dao waipo qiao) (1995) [Drama],5
+C06,A,"Anna Karenina (1997) [Drama, Romance]","Man Who Knew Too Little, The (1997) [Comedy, Mystery]",3
+C06,B,"Anna Karenina (1997) [Drama, Romance]","French Kiss (1995) [Comedy, Romance]",5
+C07,A,Ruby in Paradise (1993) [Drama],His Girl Friday (1940) [Comedy],5
+C07,A,"Wizard of Oz, The (1939) [Adventure, Children's, Drama, Musical]","Graduate, The (1967) [Drama, Romance]",4
+C07,B,"People vs. Larry Flynt, The (1996) [Drama]",Dunston Checks In (1996) [Comedy],
+C07,B,"Wizard of Oz, The (1939) [Adventure, Children's, Drama, Musical]","Spellbound (1945) [Mystery, Romance, Thriller]",3
+C08,A,"Contact (1997) [Drama, Sci-Fi]",Dangerous Minds (1995) [Drama],1
+C08,B,"Butch Cassidy and the Sundance Kid (1969) [Action, Comedy, Western]","True Lies (1994) [Action, Adventure, Comedy, Romance]",4
+C09,A,"My Best Friend's Wedding (1997) [Comedy, Romance]","Juror, The (1996) [Drama, Thriller]",5
+C09,A,Once Upon a Time... When We Were Colored (1995) [Drama],Mr. Wrong (1996) [Comedy],4
+C09,A,Get on the Bus (1996) [Drama],Switchblade Sisters (1975) [Crime],2
+C09,A,"Glimmer Man, The (1996) [Action, Thriller]",Bio-Dome (1996) [Comedy],4
+C09,A,"Juror, The (1996) [Drama, Thriller]","Fled (1996) [Action, Adventure]",3
+C09,B,"Dragonheart (1996) [Action, Adventure, Fantasy]","Blood Beach (1981) [Action, Horror]",3
+C09,B,"Juror, The (1996) [Drama, Thriller]","Halloween: The Curse of Michael Myers (1995) [Horror, Thriller]",3
+C10,A,"L.A. Confidential (1997) [Crime, Film-Noir, Mystery, Thriller]","Paper, The (1994) [Comedy, Drama]",3
+C10,A,Boogie Nights (1997) [Drama],Robin Hood: Men in Tights (1993) [Comedy],
+C10,A,One Night Stand (1997) [Drama],"Paper, The (1994) [Comedy, Drama]",3
+C10,A,"Grass Harp, The (1995) [Drama]","Cats Don't Dance (1997) [Animation, Children's, Musical]",1
+C10,B,Fear (1996) [Thriller],"My Best Friend's Wedding (1997) [Comedy, Romance]",3
+C10,B,"Face/Off (1997) [Action, Sci-Fi, Thriller]","Return of the Jedi (1983) [Action, Adventure, Romance, Sci-Fi, War]",4
+C11,A,"Maltese Falcon, The (1941) [Film-Noir, Mystery]",Nénette et Boni (1996) [Drama],3
+C11,B,"Richard III (1995) [Drama, War]",Mighty Aphrodite (1995) [Comedy],4
+C12,A,"Alien (1979) [Action, Horror, Sci-Fi, Thriller]",Manny & Lo (1996) [Drama],4
+C12,B,"Twelve Monkeys (1995) [Drama, Sci-Fi]",Candyman: Farewell to the Flesh (1995) [Horror],2
+C12,B,In the Name of the Father (1993) [Drama],Candyman: Farewell to the Flesh (1995) [Horror],2
+C13,A,"Titanic (1997) [Action, Drama, Romance]","Midnight Dancers (Sibak) (1994) [Comedy, Drama]",2
+C13,A,Good Will Hunting (1997) [Drama],"Basic Instinct (1992) [Mystery, Thriller]",3
+C13,B,"Diabolique (1996) [Drama, Thriller]","Grumpier Old Men (1995) [Comedy, Romance]",2
+C14,A,"Free Willy 3: The Rescue (1997) [Adventure, Children's, Drama]",Bread and Chocolate (Pane e cioccolata) (1973) [Drama],3
+C14,B,"Free Willy 3: The Rescue (1997) [Adventure, Children's, Drama]","Beverly Hillbillies, The (1993) [Comedy]",4
+C15,A,"L.A. Confidential (1997) [Crime, Film-Noir, Mystery, Thriller]","Victor/Victoria (1982) [Comedy, Musical]",1
+C15,B,"L.A. Confidential (1997) [Crime, Film-Noir, Mystery, Thriller]",Naked Gun 33 1/3: The Final Insult (1994) [Comedy],2
+C16,A,To Live (Huozhe) (1994) [Drama],"Apt Pupil (1998) [Drama, Thriller]",3
+C16,B,To Live (Huozhe) (1994) [Drama],"Ma vie en rose (My Life in Pink) (1997) [Comedy, Drama]",4
+C17,A,"Independence Day (ID4) (1996) [Action, Sci-Fi, War]",What's Love Got to Do with It (1993) [Drama],4
+C17,B,"Striptease (1996) [Comedy, Crime]","Citizen Ruth (1996) [Comedy, Drama]",4
+C17,B,"Looking for Richard (1996) [Documentary, Drama]",Antonia's Line (1995) [Drama],4
+C18,A,"Pulp Fiction (1994) [Crime, Drama]","To Gillian on Her 37th Birthday (1996) [Drama, Romance]",3
+C18,A,"Pinocchio (1940) [Animation, Children's]","Firm, The (1993) [Drama, Thriller]",4
+C18,B,"Pinocchio (1940) [Animation, Children's]",Malice (1993) [Thriller],3
+C19,A,Fried Green Tomatoes (1991) [Drama],Nobody's Fool (1994) [Drama],4
+C19,B,"Star Wars (1977) [Action, Adventure, Romance, Sci-Fi, War]",Red Rock West (1992) [Thriller],2
+C20,A,"Twelve Monkeys (1995) [Drama, Sci-Fi]","When Harry Met Sally... (1989) [Comedy, Romance]",2
+C20,B,"Twelve Monkeys (1995) [Drama, Sci-Fi]",What's Love Got to Do with It (1993) [Drama],3
+C21,A,"Lawnmower Man, The (1992) [Action, Sci-Fi, Thriller]",Boogie Nights (1997) [Drama],3
+C21,A,"Remains of the Day, The (1993) [Drama]","Air Force One (1997) [Action, Thriller]",4
+C21,B,"Night of the Living Dead (1968) [Horror, Sci-Fi]","Drop Dead Fred (1991) [Comedy, Fantasy]",3
+C21,B,"Time to Kill, A (1996) [Drama]","Grass Harp, The (1995) [Drama]",3
+C21,B,"Remains of the Day, The (1993) [Drama]","Rainmaker, The (1997) [Drama]",3
+C22,A,"Great Dictator, The (1940) [Comedy]","Cowboy Way, The (1994) [Action, Comedy]",3
+C22,A,"Maltese Falcon, The (1941) [Film-Noir, Mystery]","Muriel's Wedding (1994) [Comedy, Romance]",4
+C22,B,"Maltese Falcon, The (1941) [Film-Noir, Mystery]","Adventures of Robin Hood, The (1938) [Action, Adventure]",3
+C23,A,"English Patient, The (1996) [Drama, Romance, War]",Moll Flanders (1996) [Drama],2
+C23,B,"Face/Off (1997) [Action, Sci-Fi, Thriller]",Shall We Dance? (1996) [Comedy],5
+C24,A,"She's the One (1996) [Comedy, Romance]","Cats Don't Dance (1997) [Animation, Children's, Musical]",2
+C24,B,"She's the One (1996) [Comedy, Romance]",Deceiver (1997) [Crime],2
+C25,A,"Forrest Gump (1994) [Comedy, Romance, War]","Candidate, The (1972) [Drama]",4
+C25,A,"Godfather: Part II, The (1974) [Action, Crime, Drama]",Under Siege (1992) [Action],4
+C25,B,"Wrong Trousers, The (1993) [Animation, Comedy]","In the Line of Fire (1993) [Action, Thriller]",4
+C25,B,"Godfather: Part II, The (1974) [Action, Crime, Drama]","Batman (1989) [Action, Adventure, Crime, Drama]",4
+C26,A,Cat People (1982) [Horror],"Sleepless in Seattle (1993) [Comedy, Romance]",2
+C26,B,"M (1931) [Crime, Film-Noir, Thriller]","Down by Law (1986) [Comedy, Drama]",3
+C27,A,"In the Army Now (1994) [Comedy, War]","Philadelphia Story, The (1940) [Comedy, Romance]",3
+C27,A,Robin Hood: Men in Tights (1993) [Comedy],"Portrait of a Lady, The (1996) [Drama]",2
+C27,A,"Kid in King Arthur's Court, A (1995) [Adventure, Children's, Comedy, Fantasy, Romance, Sci-Fi]","Portrait of a Lady, The (1996) [Drama]",2
+C27,A,"101 Dalmatians (1996) [Children's, Comedy]",Jude (1996) [Drama],2
+C27,B,"101 Dalmatians (1996) [Children's, Comedy]","Mary Reilly (1996) [Drama, Thriller]",2
+C28,A,"Sound of Music, The (1965) [Musical]","Ghost (1990) [Comedy, Romance, Thriller]",4
+C28,B,Ruby in Paradise (1993) [Drama],"Best Men (1997) [Action, Comedy, Crime, Drama]",3
+C28,B,Wild Reeds (1994) [Drama],"Rising Sun (1993) [Action, Drama, Mystery]",2
+C28,B,"Sound of Music, The (1965) [Musical]","Treasure of the Sierra Madre, The (1948) [Adventure]",3
+C29,A,"Celluloid Closet, The (1995) [Documentary]",Kissed (1996) [Romance],3
+C29,B,"Celluloid Closet, The (1995) [Documentary]","English Patient, The (1996) [Drama, Romance, War]",3
+C29,B,"White Squall (1996) [Adventure, Drama]","Great Expectations (1998) [Drama, Romance]",4
+C30,A,"Life Less Ordinary, A (1997) [Romance, Thriller]","Mortal Kombat: Annihilation (1997) [Action, Adventure]",3
+C30,A,"English Patient, The (1996) [Drama, Romance, War]",Kids in the Hall: Brain Candy (1996) [Comedy],2
+C30,B,"Life Less Ordinary, A (1997) [Romance, Thriller]",187 (1997) [Drama],4
+C30,B,Mother (1996) [Comedy],"Excess Baggage (1997) [Adventure, Romance]",3

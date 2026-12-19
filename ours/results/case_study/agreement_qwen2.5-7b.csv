@@ -1,0 +1,14 @@
+comparison,criterion,n,value
+annotator_1 vs annotator_2,relevance,10,0.4444444444444444
+annotator_1 vs annotator_3,relevance,30,0.17948717948717952
+annotator_2 vs annotator_3,relevance,10,0.28571428571428564
+LLM vs human majority,relevance,30,0.24564796905222433
+annotator_1 vs annotator_2,simplicity,10,0.6923076923076924
+annotator_1 vs annotator_3,simplicity,30,0.19866444073455763
+annotator_2 vs annotator_3,simplicity,10,0.31034482758620685
+LLM vs human majority,simplicity,30,0.4270833333333333
+annotator_1 vs annotator_2,overall,10,0.49152542372881347
+annotator_1 vs annotator_3,overall,30,0.27461139896373055
+annotator_2 vs annotator_3,overall,10,0.28571428571428564
+LLM vs human majority,overall,30,0.0
+"LLM vs humans (Spearman, per movie)",plausibility,96,0.11248078860897237

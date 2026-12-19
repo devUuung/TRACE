@@ -44,6 +44,7 @@ def run_single_explainer(
     num_items = info['num_items']
 
     explainer = build_explainer(cfg, model, num_items)
+    explainer.forbid_constraint_items = bool(cfg.explainer.get('forbid_constraint_items', False))
     rank_constraint = get_rank_constraint_spec(cfg=cfg)
 
     model_max_len = getattr(model, 'max_len', max_len)
@@ -130,7 +131,7 @@ def main():
 
     print(f"Loaded {model_name} trained on {dataset}")
 
-    explainer_names = ['random', 'greedy', 'ga', 'beam', 'gradient'] if args.all_explainers else [cfg.explainer.name]
+    explainer_names = ['random', 'greedy', 'ga', 'beam', 'gradient', 'heuristic'] if args.all_explainers else [cfg.explainer.name]
 
     results_dir = ensure_dir(cfg.evaluation.results_dir)
 
@@ -220,6 +221,7 @@ def main():
             'ga': 'ga',
             'beam': 'no-grad beam',
             'gradient': 'grad-beam',
+            'heuristic': 'baseline_heuristic',
         }
         print(f"\n{'='*60}")
         print(f"Comparison: {model_name} on {dataset}")

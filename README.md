@@ -20,6 +20,58 @@ sequential recommenders. The repository includes the complete experimental
 pipeline, pretrained checkpoints for all 15 model–dataset combinations, cached
 paper results, statistical tests, and the figures used in the paper.
 
+## Our reproduction (UvA Information Retrieval 2, Group 12)
+
+> This fork reproduces TRACE and extends the evaluation. Everything we added lives in [`ours/`](ours)
+> and a few small, switchable code changes; the authors' code and defaults are otherwise unchanged,
+> so their commands below still reproduce their setting.
+> Authors: Tom Cappendijk, Zahra Ahmadi, Firdaous Hajjaji, Rokshana Ahmed.
+
+### What we changed in the code
+
+| Change | Where | Default |
+|---|---|---|
+| **Loophole fix.** The evaluator masks the user's history when ranking, so an explanation that inserts the target (or a competitor ranked above it) hides that movie instead of explaining anything. With the fix, explainers may not insert the target or movies ranked above it, movies that climb above the target during the search are forbidden too, and a referee check rejects explanations that hide a competitor. | `explainer.forbid_constraint_items` in `config/default.yaml`; `evaluation/evaluator.py`, `explainers/beam_explainer.py` | off (authors' behaviour); our job scripts set it explicitly |
+| Greedy saves its edited history, so its ΔNLL can be compared with TRACE and GECE on the same users | `explainers/greedy_explainer.py`, `run_stat_tests.py` | always on |
+| Heuristic baseline (cosine similarity, five most recent positions) | `explainer.name=heuristic`, `explainers/heuristic_explainer.py` | — |
+| LXR explainer inside the TRACE framework | `explainer.name=lxr`, `explainers/lxr_*.py`, `run_train_lxr.py`, `lxr:` block in the config | — |
+| Fairer GECE: score each distinct sequence once (`ga.cache`) and use only replace edits like TRACE (`ga.replace_only`) | `explainers/ga_explainer.py` | both off (authors' GECE) |
+
+### Experiments and where the results are
+
+Each summary file has one row per run (dataset, model, task, method, seed, validity, queries, edits, ΔNLL, ...).
+The per-run result files (`explain_*.json`) are too large for git; they are attached to the GitHub release,
+together with the 15 trained LXR checkpoints (unzip them into `checkpoints/`).
+
+| Experiment | Summary file | How to rerun (from the repository root, on Snellius) |
+|---|---|---|
+| Recommender accuracy (paper Table 1) | `ours/results/table1_ours.json` | `sbatch ours/jobs/eval_backbones.sh` (writes `results/backbone_eval.json`) |
+| Original code, ML-1M / Beauty / Sports / Steam, 3 models x 3 methods x 2 tasks x 3 seeds | `ours/results/runs_so_far.csv` | `bash ours/jobs/make_list.sh <dataset>`, then `sbatch --array=1-54%8 ours/jobs/run_array.sh ours/jobs/list_<dataset>.txt` |
+| ML-100K, original code (`e1`) and with the fix (`e2`), plus the one-seed fix test (`fixtest`) and the same-users runs (`matched_orig`, `matched_fix`) | `ours/results/ml100k_runs.csv` (column `folder`) | `sbatch --export=ALL,SEED=<seed> ours/jobs/e1_ml100k.sh` and `e2_ml100k.sh` for seeds 42-44; `fixtest.sh`; `greedy_matched.sh`; then `python ours/analysis/collect_runs.py results/e1 results/e2 results/fixtest results/matched_orig results/matched_fix --csv ours/results/ml100k_runs.csv` |
+| How often the original TRACE hides a competitor (ML-100K) | `ours/results/ml100k_posthoc_referee.txt` | `sbatch --export=ALL,FOLDER=results/matched_orig ours/jobs/posthoc_referee.sh` |
+| TRACE vs GECE vs Greedy on the same users, fix on (paired tests incl. ΔNLL) | `ours/results/ml100k_same_users_{bringin,pushout}.csv` | `python run_stat_tests.py --task bring_in evaluation.results_dir=results/matched_fix` (and `--task push_out`); readable table: `python ours/analysis/matched_summary.py` |
+| Heuristic and random baselines, 5 datasets, fix on | `ours/results/baseline_random_results.csv` | `ours/jobs/exp_{baseline,random}_{bring_in,push_out}_heuristic.sh` or `run_heuristic_random_experiments.ipynb` |
+| LXR, 5 datasets, fix on | `ours/results/lxr_runs.csv` | `run_lxr_experiments.ipynb` (trains with `run_train_lxr.py`, then evaluates) |
+| Case study: TRACE vs Greedy explanations judged by automatic checks, three annotators and an LLM judge | `ours/results/case_study/` | see [`ours/case_study/README.md`](ours/case_study/README.md) |
+| Fix on, ML-1M / Beauty / Sports / Steam (same grid as the original runs) | `ours/results/runs_rokshana.csv`, `experiment = fix_grid` | `sbatch ours/jobs/run_chunk.sh ours/jobs/list_fix_4datasets.txt <first line> <last line>` (writes `results_fix/`); paired tests: `sbatch ours/jobs/stat_tests_fix.sh` |
+| Query budgets 1,000 / 2,000 / 5,000 / 10,000 and near (rank 2-10) vs far (11-50) targets, ML-100K, fix on | `runs_rokshana.csv`, `experiment = task3_*` | `ours/jobs/run_chunk.sh ours/jobs/list_task3.txt ...` (writes `results_task3/`) |
+| Fair GECE, ML-100K bring-in, fix on: A original, B 100 generations, C cache, D replace-only, E cache + replace-only, T TRACE reference | `runs_rokshana.csv`, `experiment = gece_*` | `ours/jobs/run_chunk.sh` with `list_gece_AB.txt`, `list_gece_CE.txt`, `list_gece_D.txt`, `list_trace_ml100k.txt` (writes `results_gece/`) |
+| ΔNLL with other TRACE candidate strategies (`hybrid`; `pacer_lite` without the pool) | `runs_rokshana.csv`, `experiment = dnll_*` | `ours/jobs/run_chunk.sh ours/jobs/list_dnll.txt ...` (writes `results_dnll/`) |
+
+Readable tables from the per-run files: `python ours/analysis/summarize.py <folder>` (any folder),
+`summarize_e1.py` (ML-100K original vs paper), `summarize_e2.py` (original vs fix), `significance.py`
+(how often TRACE solves a user the other method does not, McNemar), `check_fix.py` (fix test),
+`metrics_beyond.py` (genre match and popularity of the inserted movies), `count_loophole.py` (how many
+original-code TRACE solutions insert the top-1 item or only hide a competitor, any dataset).
+
+### Setup
+
+`bash ours/setup_snellius.sh` once on the login node; preprocessing as in the authors' instructions below
+(Steam: `sbatch ours/jobs/preprocess_steam.sh`). Setup details and the differences we found between the paper
+and the code (push-out cutoff K, Steam statistics, BERT4Rec/Steam in Table 1) are in [`ours/NOTES.md`](ours/NOTES.md).
+
+---
+
 ## At a glance
 
 | Component | Included |

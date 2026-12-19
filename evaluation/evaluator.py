@@ -102,6 +102,9 @@ def _build_user_rank_constraint(preds: List[int], rank_constraint: Optional[Dict
         if rank_window is not None:
             spec['rank_min'] = lo_rank
             spec['rank_max'] = hi_rank
+        # Movies whose insertion would only hide them: the target and every movie ranked above it.
+        if target_item is not None and target_item in preds:
+            spec['forbidden_items'] = [int(i) for i in preds[:preds.index(target_item) + 1]]
         return spec
 
     if kind == 'push_out':
@@ -109,6 +112,7 @@ def _build_user_rank_constraint(preds: List[int], rank_constraint: Optional[Dict
             'kind': 'push_out',
             'top_k': max(1, int(rank_constraint.get('top_k', 1))),
             'target_item': int(preds[0]) if preds else None,
+            'forbidden_items': [int(preds[0])] if preds else [],
         }
 
     raise ValueError(f"Unknown rank constraint kind: {kind}")
@@ -133,6 +137,22 @@ def _rank_constraint_is_satisfied(model, cf_seq: Optional[List[int]], rank_const
         return int(target_item) in preds
     raise ValueError(f"Unknown rank constraint kind: {rank_constraint.get('kind')}")
 
+def _hides_competitor(model, original_seq: List[int], cf_seq: List[int], target_item: int, device: str) -> bool:
+    """Referee check (loophole fix, part 3): take each inserted movie back out again.
+    If that movie would then rank above the target, the explanation only hid a competitor."""
+    original_items = set(original_seq)
+    for pos, (old, new) in enumerate(zip(original_seq, cf_seq)):
+        if new == 0 or new == old or new in original_items:
+            continue  # not a newly inserted movie
+        probe = list(cf_seq)
+        probe[pos] = old
+        with torch.no_grad():
+            scores = model.predict(torch.tensor([probe], dtype=torch.long, device=device))[0].float()
+        scores[0] = -float('inf')
+        scores[[item for item in probe if item != 0]] = -float('inf')
+        if scores[new] > scores[int(target_item)]:
+            return True
+    return False
 
 def _to_explainer_rank_constraint(rank_constraint: Optional[Dict[str, Any]]) -> Optional[RankConstraint]:
     if rank_constraint is None:
@@ -266,7 +286,7 @@ def run_explanation_for_users(
     all_items = list(range(1, model.num_items + 1))
     score_positions_fn = None
     explainer_name = explainer.__class__.__name__
-    uses_model_candidate_mode = explainer_name in ('GAExplainer', 'GradientExplainer')
+    uses_model_candidate_mode = explainer_name in ('GAExplainer', 'GradientExplainer', 'HeuristicExplainer')
     if position_selection == 'score_drop':
         score_positions_fn = importlib.import_module('utils.item_candidates').score_positions
 
@@ -295,6 +315,13 @@ def run_explanation_for_users(
         explainer_rank_constraint = _to_explainer_rank_constraint(user_rank_constraint)
         target_rec = target_recs.get(uid) if user_rank_constraint is not None and user_rank_constraint.get('kind') == 'bring_in' else None
         user_items = set(seq)
+        # Loophole fix (off by default): movies whose insertion would only hide them
+        # are treated as already watched, so no method can insert them.
+        forbidden = set()
+        if explainer.forbid_constraint_items and user_rank_constraint is not None:
+            forbidden = set(user_rank_constraint.get('forbidden_items', []))
+        user_items |= forbidden
+        explainer.forbidden_items = forbidden
 
         if uses_model_candidate_mode:
             cf_seq, info = explainer.explain(
@@ -350,6 +377,14 @@ def run_explanation_for_users(
             info['constraint_item'] = user_rank_constraint.get('target_item')
             if user_rank_constraint.get('kind') == 'push_out' or int(user_rank_constraint.get('top_k', 1)) != 1:
                 info['valid'] = _rank_constraint_is_satisfied(model, cf_seq, user_rank_constraint, device)
+        # Referee (loophole fix, part 3), the same rule for every method: always measured,
+        # but only counted as a failure when the switch is on.
+        if (info.get('valid') and cf_seq is not None and user_rank_constraint is not None
+                and user_rank_constraint.get('kind') == 'bring_in'):
+            info['hides_competitor'] = _hides_competitor(model, input_seq, cf_seq, user_rank_constraint['target_item'], device)
+            if info['hides_competitor'] and explainer.forbid_constraint_items:
+                info['valid'] = False
+                cf_seq = None
         results.append(info)
         if info.get('valid', False):
             valid_so_far += 1

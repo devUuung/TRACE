@@ -27,3 +27,12 @@ figures/*
 
 # wandb
 wandb/
+
+# job logs and local case-study output
+logs/
+case_study_out/
+ours/logs/
+# LXR explainer checkpoints: attached to the GitHub release (see README)
+checkpoints/lxr_*.pt
+# result folders of our extra experiments (summaries are in ours/results)
+results_*/

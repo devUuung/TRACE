@@ -166,6 +166,7 @@ explainer:
   query_budget: 10000      # max black-box queries per instance (GA needs ~5100 for 50gen)
   k_pos: 10                # candidate positions
   k_item: 20               # candidate items per position
+  forbid_constraint_items: false   # loophole fix: never insert the target or movies ranked above it
 
 targeted:
   enabled: false
@@ -241,3 +242,22 @@ evaluation:
   results_dir: ./results
 
 seed: 42
+
+lxr:
+  checkpoint_dir: ./checkpoints
+  checkpoint_path: null      # optional explicit path; defaults to {checkpoint_dir}/lxr_{model}_{dataset}.pt
+  hidden_size: 64
+  lambda_pos: 11.59908096547193   # from original paper: LXR ML1M config. We runned all the experiments with these values, future research is needed to find the best values for each recommender-dataset combination.
+  lambda_neg: 0.1414854294885049
+  alpha: 1.0
+  factual_epsilon: 0.1       # tolerance between recommender score and factual loss score
+  target_top_k: 50           # candidate target pool size per sequence (ranks 1..k)
+  target_top1_prob: 0.2      # training parameter that determines how often the top-1 target is used for training (vs. a random target from the top-k pool)
+  val_ratio: 0.1             # fraction of training sequences held out for validation
+  lr: 0.004177
+  batch_size: 32
+  epochs: 40
+  lr_decay_step: 15
+  lr_decay_gamma: 0.1
+  k_candidates: 12           # top-k most (bring-in) or least (push-out) cosine-similar candidate items per position
+  eval_batch_size: 256
