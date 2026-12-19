@@ -35,6 +35,7 @@ paper results, statistical tests, and the figures used in the paper.
 | Greedy saves its edited history, so its ΔNLL can be compared with TRACE and GECE on the same users | `explainers/greedy_explainer.py`, `run_stat_tests.py` | always on |
 | Heuristic baseline (cosine similarity, five most recent positions) | `explainer.name=heuristic`, `explainers/heuristic_explainer.py` | — |
 | LXR explainer inside the TRACE framework | `explainer.name=lxr`, `explainers/lxr_*.py`, `run_train_lxr.py`, `lxr:` block in the config | — |
+| Fairer GECE: score each distinct sequence once (`ga.cache`) and use only replace edits like TRACE (`ga.replace_only`) | `explainers/ga_explainer.py` | both off (authors' GECE) |
 
 ### Experiments and where the results are
 
@@ -52,12 +53,16 @@ together with the 15 trained LXR checkpoints (unzip them into `checkpoints/`).
 | Heuristic and random baselines, 5 datasets, fix on | `ours/results/baseline_random_results.csv` | `ours/jobs/exp_{baseline,random}_{bring_in,push_out}_heuristic.sh` or `run_heuristic_random_experiments.ipynb` |
 | LXR, 5 datasets, fix on | `ours/results/lxr_runs.csv` | `run_lxr_experiments.ipynb` (trains with `run_train_lxr.py`, then evaluates) |
 | Case study: TRACE vs Greedy explanations judged by automatic checks, three annotators and an LLM judge | `ours/results/case_study/` | see [`ours/case_study/README.md`](ours/case_study/README.md) |
-<!-- Rokshana's branch: add the fix-on grid, fair GECE, equal-budget and hybrid ΔNLL rows here -->
+| Fix on, ML-1M / Beauty / Sports / Steam (same grid as the original runs) | `ours/results/runs_rokshana.csv`, `experiment = fix_grid` | `sbatch ours/jobs/run_chunk.sh ours/jobs/list_fix_4datasets.txt <first line> <last line>` (writes `results_fix/`); paired tests: `sbatch ours/jobs/stat_tests_fix.sh` |
+| Query budgets 1,000 / 2,000 / 5,000 / 10,000 and near (rank 2-10) vs far (11-50) targets, ML-100K, fix on | `runs_rokshana.csv`, `experiment = task3_*` | `ours/jobs/run_chunk.sh ours/jobs/list_task3.txt ...` (writes `results_task3/`) |
+| Fair GECE, ML-100K bring-in, fix on: A original, B 100 generations, C cache, D replace-only, E cache + replace-only, T TRACE reference | `runs_rokshana.csv`, `experiment = gece_*` | `ours/jobs/run_chunk.sh` with `list_gece_AB.txt`, `list_gece_CE.txt`, `list_gece_D.txt`, `list_trace_ml100k.txt` (writes `results_gece/`) |
+| ΔNLL with other TRACE candidate strategies (`hybrid`; `pacer_lite` without the pool) | `runs_rokshana.csv`, `experiment = dnll_*` | `ours/jobs/run_chunk.sh ours/jobs/list_dnll.txt ...` (writes `results_dnll/`) |
 
 Readable tables from the per-run files: `python ours/analysis/summarize.py <folder>` (any folder),
 `summarize_e1.py` (ML-100K original vs paper), `summarize_e2.py` (original vs fix), `significance.py`
 (how often TRACE solves a user the other method does not, McNemar), `check_fix.py` (fix test),
-`metrics_beyond.py` (genre match and popularity of the inserted movies).
+`metrics_beyond.py` (genre match and popularity of the inserted movies), `count_loophole.py` (how many
+original-code TRACE solutions insert the top-1 item or only hide a competitor, any dataset).
 
 ### Setup
 
