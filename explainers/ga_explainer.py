@@ -39,6 +39,8 @@ class GAExplainer(BaseExplainer):
         w_logit: float = 1.0,
         tournament_size: int = 5,
         elitism_ratio: float = 0.1,
+        replace_only: bool = False,
+        cache: bool = False,
         **kwargs,
     ):
         super().__init__(model, num_items, **kwargs)
@@ -50,6 +52,9 @@ class GAExplainer(BaseExplainer):
         self.w_logit = w_logit
         self.tournament_size = tournament_size
         self.elitism_ratio = elitism_ratio
+        self.replace_only = replace_only
+        self.cache = cache
+        self._score_cache = {}
 
     def _initialize_population(self, original_seq: List[int]) -> np.ndarray:
         return np.tile(np.array(original_seq, dtype=np.int32), (self.population_size, 1))
@@ -63,7 +68,26 @@ class GAExplainer(BaseExplainer):
         self.query_count += 1
         return scores[0].float()
 
-    def _compute_fitness_batch(
+    def _compute_fitness_batch(self, population, *args, **kwargs):
+        """Fairer-GECE switch: score each distinct sequence only once per user."""
+        if not self.cache:
+            return self._compute_fitness_uncached(population, *args, **kwargs)
+        keys = [row.tobytes() for row in np.ascontiguousarray(population)]
+        new_idx, pending = [], set()
+        for i, k in enumerate(keys):
+            if k not in self._score_cache and k not in pending:
+                pending.add(k)
+                new_idx.append(i)
+        if new_idx:
+            f, aux, v = self._compute_fitness_uncached(population[new_idx], *args, **kwargs)
+            for j, i in enumerate(new_idx):
+                self._score_cache[keys[i]] = (f[j], aux[j], v[j])
+        out = [self._score_cache[k] for k in keys]
+        return (np.array([o[0] for o in out], dtype=np.float32),
+                np.array([o[1] for o in out], dtype=np.float32),
+                np.array([o[2] for o in out], dtype=bool))
+
+    def _compute_fitness_uncached(
         self,
         population: np.ndarray,
         original_seq: List[int],
@@ -190,7 +214,8 @@ class GAExplainer(BaseExplainer):
         chosen_idx[shift_mask] += 1
         new_items = available_arr[chosen_idx]
 
-        ops = np.random.randint(1, 4, size=row_count)
+        ops = (np.ones(row_count, dtype=np.int64) if self.replace_only
+               else np.random.randint(1, 4, size=row_count))
         row_idx = np.arange(row_count)
 
         replace_mask = ops == 1
@@ -237,6 +262,7 @@ class GAExplainer(BaseExplainer):
         rank_constraint: Optional[RankConstraint] = None,
     ) -> Tuple[Optional[List[int]], Dict]:
         self.reset_query_count()
+        self._score_cache = {}
         legacy_targeted = target_rec is not None and rank_constraint is None
         constraint = None if legacy_targeted else self.resolve_rank_constraint(target_rec=target_rec, rank_constraint=rank_constraint)
 

@@ -43,6 +43,8 @@ def build_explainer(cfg, model, num_items: int):
             w_logit=cfg.ga.w_logit,
             tournament_size=cfg.ga.tournament_size,
             elitism_ratio=cfg.ga.elitism_ratio,
+            replace_only=cfg.ga.get("replace_only", False),
+            cache=cfg.ga.get("cache", False),
             model=model,
             num_items=num_items,
             max_edits=max_edits,
